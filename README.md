@@ -1,30 +1,22 @@
-# scrapbox-skills
+# scrapbox-writing
 
-Scrapbox（Cosense）をエージェント（Claude Code / Codex など）から読み書きするための skill と、小さなクライアント。
+Scrapbox（Cosense）風のノートを書くときの構造の規則を、エージェント（Claude Code / Codex など）向けの skill にしたもの。
+ページの分け方、まとめのページに何を書くか、リンクの向き、別名の扱い、題の付け方、箇条書きの字下げ、ページに書かないもの。
+
+**Cosense の読み書きと書き方の基本は、公式の [helpfeel/cosense-cli](https://github.com/helpfeel/cosense-cli) の skill にある。先にそちらを入れる。**
+このリポジトリには、公式の skill に書いてあることは書かない。接続（API、認証、クライアント）も入れない。
 
 | | 何 |
 |---|---|
-| [skills/scrapbox-connect](skills/scrapbox-connect/SKILL.md) | 認証（PAT と sid の使い分け）、読み書きの API、大量に書くときのインポート、詰まりやすいところ。どのプロジェクトにも効くページの作り方（一覧を書かない、実体からまとめへリンクする、作業の経緯をページに書かない） |
-| [skills/scrapbox-blog-import](skills/scrapbox-blog-import/SKILL.md) | ブログを読みやすい Scrapbox プロジェクトに組み直す規則（ページの単位、本文中のリンク、名前、画像、本文の字下げ）と、整形の検査・画像アップロードのスクリプト |
-| [scrapbox/](scrapbox/) | Node のクライアント（`scrapbox-client.mjs`）と、標準入力の JSON でページを書く・消すスクリプト |
+| [skills/scrapbox-writing/SKILL.md](skills/scrapbox-writing/SKILL.md) | 規則の本体。公式との分担の表が先頭にある |
+| [skills/scrapbox-writing/scripts/fmt_check.py](skills/scrapbox-writing/scripts/fmt_check.py) | 既にある文を字下げし直したとき、文字が変わっていないかを確かめる |
 
 ## 使い方
 
-```bash
-export SCRAPBOX_PROJECT=<プロジェクト名>
-export SCRAPBOX_PAT=<Personal Access Token>
-export SCRAPBOX_SID=<connect.sid>   # インポート・書き出し・画像アップロードのときだけ
-cd scrapbox && npm install --silent
-echo '{"pages":[{"title":"試し","lines":["試し","by [claude.icon]","1行目"]}]}' | node write-pages.mjs
-```
-
-skill として使うときは `skills/` の下をエージェントの skill の置き場（`.claude/skills/` や `.agents/skills/`）に置くかリンクする。
-skill の中のパス `scrapbox/...` はこのリポジトリのルートから見た位置。
-
-資格情報はコードに書かない。環境変数で渡す。
+`skills/scrapbox-writing/` を、エージェントの skill の置き場（`.claude/skills/` や `.agents/skills/`）に置くかリンクする。
 
 ## テスト
 
 ```bash
-python3 skills/scrapbox-blog-import/scripts/tests.py
+python3 skills/scrapbox-writing/scripts/tests.py
 ```
